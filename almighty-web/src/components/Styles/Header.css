@@ -1,0 +1,377 @@
+:root {
+  --primary-color: #c4b5a4;
+  --text-color: #ffffff;
+  --bg-sand: #e2dfda;
+}
+
+.header {
+  position: fixed;
+  width: 100%;
+  height: 150px;
+  z-index: 3;
+}
+
+.top-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--bg-sand);
+  z-index: 2;
+}
+
+.header-container {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 40px;
+
+}
+
+.btn {
+  font-family: 'Pretendard', sans-serif;
+  position: absolute;
+  top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px 15px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 14px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  z-index: 2;
+  border-radius: 5px;
+}
+
+.btn:hover {
+  background-color: var(--bg-sand);
+  color: #010101;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.discord-icon {
+  font-size: 18px;
+}
+
+.profile-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo-tab {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 60px;
+  background-color: var(--bg-sand);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.logo-tab::before,
+.logo-tab::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+}
+
+.logo-tab::before {
+  left: -20px;
+  border-radius: 0 40px 0 0;
+  box-shadow: 10px 0 0 0 var(--bg-sand);
+}
+
+.logo-tab::after {
+  right: -20px;
+  border-radius: 40px 0 0 0;
+  box-shadow: -10px 0 0 0 var(--bg-sand);
+}
+
+.logo img {
+  height: 10px;
+  width: auto;
+  cursor: pointer;
+  filter: brightness(0.5);
+}
+
+.btn-left {
+  position: relative;
+  top: 0px;
+  left: 40px;
+}
+
+.btn-right {
+  right: 40px;
+}
+
+.hamburger {
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hamburger span {
+  display: block;
+  width: 15px;
+  height: 1px;
+  background: white;
+  margin: 2px 0;
+  transition: width 0.4s ease;
+
+}
+
+.btn:hover .hamburger span {
+  background: #010101;
+}
+
+.hamburger span:last-child {
+  width: 10px;
+}
+
+.btn:hover .hamburger span:last-child {
+  width: 15px;
+}
+
+
+/* floating btn */
+.floating-label {
+  position: fixed;
+  bottom: 0px;
+  right: 50px;
+  width: 120px;
+  height: 33px;
+  background-color: #f5c518;
+  color: #010101;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+  z-index: 10;
+  cursor: default;
+  user-select: none;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* 로그아웃 버튼 스타일 */
+.logout-icon-btn {
+  position: relative;
+  top: 10px;
+  left: 150px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #888;
+  width: 30px;
+  height: 30px;
+  border-radius: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-icon-btn:hover {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff4d4d;
+  border-color: rgba(255, 77, 77, 0.3);
+}
+
+.logout-icon-btn i {
+  font-size: 14px;
+}
+
+.custom-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  /* 배경 어둡게 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.custom-modal-content {
+  background: #1a1a1a;
+  padding: 30px 50px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.custom-modal-content h3 {
+  color: #eee;
+  /* 포인트 옐로우 */
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.custom-modal-content p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.modal-actions button {
+  padding: 10px 25px;
+  border-radius: 4px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.confirm-btn {
+  background: #eee;
+  color: #000;
+}
+
+.confirm-btn:hover {
+  background: #ff4d4d;
+  color: #eee;
+}
+
+.cancel-btn {
+  background: #333;
+  color: #fff;
+}
+
+.cancel-btn:hover {
+  background: #444;
+}
+
+/* 드롭다운 메뉴 스타일 */
+
+.user-menu-group {
+  position: absolute;
+  top: 30px;
+  /* 우측 버튼과 동일한 높이 */
+  left: 40px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100%);
+  left: 30px;
+  min-width: 160px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(10px);
+  /* 배경 흐림 처리로 고급스럽게 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px;
+  list-style: none;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  animation: fadeInDown 0.2s ease-out;
+  /* 등장 애니메이션 */
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-menu li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  color: #ccc;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.dropdown-menu li:hover {
+  background: rgba(88, 101, 242, 0.2);
+  /* 디스코드 브랜드 컬러 투명도 적용 */
+  color: #fff;
+}
+
+.dropdown-menu li i {
+  width: 16px;
+  text-align: center;
+}
+
+.dropdown-menu li.logout-item {
+  color: #ff5f5f;
+  margin-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dropdown-menu li.logout-item:hover {
+  background: rgba(255, 95, 95, 0.1);
+}
+
+/* 화살표 애니메이션 */
+.arrow-icon.open {
+  transform: rotate(180deg);
+}

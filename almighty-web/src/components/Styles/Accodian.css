@@ -1,0 +1,194 @@
+/* 전체 섹션 컨테이너 */
+.weekly-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #000;
+  background-image: url('/public/background2.jpg');
+  /* 임시 배경 */
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* 어두운 오버레이 */
+.section-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 1;
+}
+
+.weekly-content-container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* [좌측] 텍스트 패널 */
+.side-intro-panel {
+  flex: 0 0 35%;
+  /* 35% 공간 차지 */
+  display: flex;
+  align-items: center;
+  padding-left: 80px;
+  color: #fff;
+}
+
+.side-intro-panel .label {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #c4b5a4;
+}
+
+.side-intro-panel .main-quote {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.side-intro-panel .sub-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+/* [우측] 아코디언 그룹 */
+.accordion-group {
+  flex: 1;
+  display: flex;
+  height: 100%;
+}
+
+.accordion-slot {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  /* 기존 border-left는 지워주세요 */
+  transition: all 0.7s cubic-bezier(0.25, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.accordion-slot::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  /* 위에서 10% 띄움 */
+  bottom: 15%;
+  /* 밑에서 10% 띄움 */
+  left: 0;
+  width: 2px;
+  /* 선 두께 */
+
+  /* 위아래는 투명하고 가운데만 흰색인 그라데이션 */
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      /* 시작 (투명) */
+      rgba(255, 255, 255, 0.2) 20%,
+      /* 은은하게 나타남 */
+      rgba(255, 255, 255, 0.2) 80%,
+      /* 유지 */
+      rgba(255, 255, 255, 0) 100%
+      /* 끝 (투명) */
+    );
+}
+
+
+.accordion-slot.is-active {
+  flex: 5;
+  /* 호버 시 크게 확장 */
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.vertical-label {
+  position: absolute;
+  top: 150px;
+  left: 25px;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* 확장된 내부 컨텐츠 */
+.slot-inner-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.2s;
+  /* 확장 후 살짝 늦게 나타남 */
+}
+
+.is-active .slot-inner-content {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.video-box {
+  position: relative;
+  width: 85%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-hint {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  font-size: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+}
+
+.user-meta {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.category-title {
+  color: #aaa;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.user-name-link {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.user-name-link:hover {
+  color: #c4b5a4;
+}
+
+.tier-badge {
+  display: inline-block;
+  background: #333;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
